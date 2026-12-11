@@ -1,0 +1,15 @@
+services:
+  app:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      BOOKMATE_DB: /data/books.sqlite3
+      OLLAMA_URL: ${OLLAMA_URL:-http://host.docker.internal:11434}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen2.5:3b}
+    volumes:
+      - bookmate-data:/data
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+volumes:
+  bookmate-data:
